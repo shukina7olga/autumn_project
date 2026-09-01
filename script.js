@@ -12,5 +12,5 @@ let title = 'autumn_project',
  console.log(screens.length);
  console.log(`Стоимость верстки экранов ${screenPrice} руб.\nСтоимость разработки ${fullPrice} руб.`);
  console.log(screens.toLowerCase().split(','));
- console.log(`Откат посреднику ${Math.round(fullPrice/(rollback/100))} руб.`);
+ console.log(`Откат посреднику ${Math.round(fullPrice*(rollback/100))} руб.`);
 
