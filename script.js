@@ -1,3 +1,5 @@
+'use strict'
+
 let title = prompt('Введите название проекта🐱‍👤'),
     screens = prompt('Какие типы экранов нужно разработать?','Простые, Сложные, Интерактивные'),
     screenPrice = parseInt(prompt('Сколько будет стоить данная работа?')),
@@ -7,7 +9,7 @@ let title = prompt('Введите название проекта🐱‍👤'),
     service2 = prompt('Какой дополнительный тип услуги нужен?'),
     servicePrice2 = parseInt(prompt('Сколько это будет стоить?')),
     fullPrice = screenPrice + servicePrice1 + servicePrice2,
-    rollback = 55,
+    rollback = 20,
     servicePercentPrice = Math.ceil(fullPrice - fullPrice*(rollback/100));
 
 if(fullPrice >= 30000) {
