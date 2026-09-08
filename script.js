@@ -24,13 +24,13 @@ const costCalc = {
 
     asking() {    
         do {
-            this.title = prompt('Введите название проекта🐱‍👤');
+            this.title = prompt('Введите название проекта🐱‍👤', 'Котячий кото сайт');
         } while (!this.isString(this.title));
 
         for (let i = 0; i < 2; i++) {
             let name = '';
             do {
-                name = prompt('Какие типы экранов нужно разработать?');               
+                name = prompt('Какие типы экранов нужно разработать?', 'большие');               
             } while (!this.isString(name));
             let price = 0;
             
@@ -46,24 +46,37 @@ const costCalc = {
             do {
                 name = prompt('Какой доп тип услуги нужен?');
             } while (!this.isString(name));
-            
+
             let price = 0;
             do {
                 price = +prompt('Сколько это будет стоить?');
             } while (!this.isNumber(price));
-            this.services[name] = +price;
+            
+            // если два раза добавить одну услугу ([x]=50р, [x]=70р), то ,будет {x:70}. 
+            //нам надо  {x:50, x1:70}
+            // this.services[name] = +price; 
+            let key = name;
+            let counter = 1;
+            while (this.services.hasOwnProperty(key)) {
+                counter++;
+                key = name + counter;
+            }
+            this.services[key] = +price;
         }
            
         this.adaptive = confirm('Нужен ли адаптив на сайте?');
     },
 
     addPrices() {
-        this.screenPrice = 0;
+        // Посчитать свойство appData.screenPrice методом reduce - собирает все значения в одно       
+        // for (let screen of this.screens) {
+        //     this.screenPrice += screen.price;
+        // }
 
-        for (let screen of this.screens) {
-            this.screenPrice += screen.price;
-        }
+        //перебираем массив screens sum-аккумулятор с нач знач 0
+        this.screenPrice = this.screens.reduce((sum, screen) => sum + screen.price, 0);
 
+        this.allServicePrices = 0;
         for (let key in this.services) {
             this.allServicePrices += this.services[key];
         }
@@ -107,6 +120,7 @@ const costCalc = {
     logger() {
         console.log(`fullPrice ${this.fullPrice}`);
         console.log(this.screens);
+        console.log(this.services);
         console.log(`Итоговая сумма ${this.servicePercentPrice}`);
     },
 
